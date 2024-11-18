@@ -1,16 +1,97 @@
 ---
-
+import Layout from "../Layouts/Layout.astro"
+import Galeria from "../Components/Galeria.astro"
 ---
+<Layout>
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<div class="bg-yellow-400 shadow-md sm:w-auto">
+    <p class="text-4xl text-center font-sans italic mb-10 p-8 fade-in-left"><strong>Contáctanos sobre tus proximos proyectos,</strong> estamos listos para asesorarte. LLamanos o escribinos al <a class="hover:text-yellow-800 underline" href="https://wa.me/message/CI7AFBF3IJAMD1" target="_blank">3571-693572</a></p>
+</div>
+
+<div class="sm:w-auto">
+
+  <div>
+  <p class="m-10 text-2xl text-Left font-sans italic mb-5 "> <strong>En Aza S.A.S., somos líderes</strong> en el suministro de piedra granítica para la industria 
+  de la construcción y el desarrollo vial en nuestra región. Nos enorgullece ofrecer materiales de 
+  calidad superior, cuidadosamente seleccionados en nuestra Cantera Nini para garantizar
+  la máxima durabilidad y un acabado impecable.
+  </p>
+</div>
+
+<div>
+  <h2 class="m-10 text-center text-2xl font-sans italic mb-5"><strong class="underline">¿Que ofrecemos?</strong></h2>
+  <p class="m-10 text-2xl text-left font-sans italic mb-10"> <strong>Nuestro granito rosado, destacado por su elegancia y resistencia</strong>
+  , es la elección ideal para proyectos exigentes que buscan combinar estética y solidez.
+   Confíe en Aza S.A.S., donde cada entrega es un compromiso con la excelencia y la satisfacción de nuestros clientes."</p>
+</div>
+ 
+<!-- subtitulo materiales -->
+<div>
+  <a href="/Materiales"><h3 class="mb-10 text-center text-2xl text-left font-sans italic mb-5 underline hover:text-yellow-400"> <strong>Materiales</strong></h3></a>
+</div>
+
+<div class="grid grid-cols-2 gap-4 text-center m-5 mb-5">
+ 
+  <img class="mb-2 h-40 w-40 rounded-sm lg:ml-40 sm:ml-4" src="triturado1.jpg" alt="t">
+  <p class="text-Left text-sm font-sans italic mb-5 lg:mr-80 text-lg">0/6 MM. DE 0 A 6 MM, IDEAL PARA LA UTILIZACIÓN DE HORMIGONES VISTOS, BASES ESTABILIZADORAS DE ALTA CALIDAD, COMO AGREGADO EN COMPOSICIONES EN MEZCLAS ASFÁLTICA.</p>
+  
+  <img class="mb-2 h-40 w-40 rounded-sm lg:ml-40" src="triturado2.jpg" alt="t">
+  <p class="text-Left text-md font-sans italic mb-5 lg:mr-80 text-lg">6/20 MM. DE 6 A 20 MM., IDEAL PARA ELABORACIÓN DE DISTINTAS CLASES DE HORMIGONES, BASES ESTABILIZADORAS DE CALIDAD, CARPETAS ASFÁLTICAS, ETC.</p>
+  
+  <img class="mb-2 h-40 w-40 rounded-sm lg:ml-40" src="triturado3.jpg" alt="t">
+  <p class="text-Left text-md font-sans italic mb-5 lg:mr-80 text-lg">BALASTO “GRADO A”, DE 20 A 63 MM., PRINCIPALMENTE UTILIZADO EN INDUSTRIA FERROVIARIA COMO ASÍ TAMBIÉN AGREGADO EN BASES NIVELADORAS.</p>
+
+</div>
+
+  </div>
+  <div class="bg-yellow-400 shadow-md sm:w-auto">
+    <p class="text-4xl text-center font-sans italic mb-10 p-8 fade-in-left"><strong>No pierdan la oportunidad</strong> de tomar muestras para luego utilizar un material confiable y de
+      calidad superior</p>
+  </div>
+
+<div>
+    <Galeria></Galeria>
+</div>
+
+  <div>
+      <h5 class="text-center text-2xl font-sans italic mb-10 bg-gradient-to-r from-white via-yellow-400 to-white p-4 mb-5" ><strong>Marcas</strong> amigas</h5>
+  </div>
+  <div class="grid grid-cols-3 gap-6 justify-items-center mx-5 mb-10 sm:w-auto">
+    <div><a href="https://www.malpassielectrica.com.ar/" target="_blank"><img class="max-w-36 max-h-32 " src="https://acortar.link/eOuHeD" alt="Malpasi"></a></div>
+    <div><a href="https://www.instagram.com/gulfalmafuerte/?hl=es-la" target="_blank"><img class="max-w-36 max-h-32" src="https://acortar.link/nyHYya" alt="Gulf"></a></div>
+    <div><a href="https://carlosgabaglioehijos.mercadoshops.com.ar/" target="_blank"><img class="max-w-36 max-h-32" src="gabaglio.jpg" alt="Gabaglio"></a></div>
+    <div><a href="https://zmg-argentina.com.ar/sitio/" target="_blank"><img class="max-w-36 max-h-32" src="zmg.png" alt="Zmg"></a></div>
+    <div><a href="https://www.instagram.com/ypfguareschi/?hl=es" target="_blank"><img class="max-w-36 max-h-32" src="https://acortar.link/MdJHAo" alt="Ypfagro"></a></div>
+    <div><a href="https://es.liugongla.com/" target="_blank"><img class="max-w-36 max-h-32" src="liugong.png" alt="Liugong"></a></div>
+    <div><a href="https://acortar.link/Am4kJW" target="_blank"><img class="max-w-36 max-h-32" src="https://acortar.link/a98r2E" alt="Toyomec"></a></div>
+    <div><a href="https://www.bultorfer.com.ar/" target="_blank"><img class="max-w-36 max-h-32" src="bultorfer.jpg" alt="Bultorfer"></a></div>
+    <div><a href="https://areaabierta.com.ar/" target="_blank"><img class="max-w-36 max-h-32" src="https://firebasestorage.googleapis.com/v0/b/canteras-nini.appspot.com/o/AreaAbierta-%20para%20fondo%20claro.png?alt=media&token=ebc3768b-8bf7-430a-a13e-f9f54b77507b" alt="Bultorfer"></a></div>
+
+  </div>
+
+  <div></div>  
+    <p class="text-center text-2xl font-sans italic mb-10 bg-gradient-to-r from-white via-yellow-400 to-white p-4 mb-5"></p>
+  </div> 
+ 
+ 
+ 
+ <!-- Bloque de estilos dentro del archivo .astro -->
+<style>
+  /* Define la animación fadeInLeft */
+  @keyframes fadeInLeft {
+    0% {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  
+  /* Aplica la animación a una clase personalizada */
+  .fade-in-left {
+    animation: fadeInLeft 1.5s ease-out forwards;
+  }
+  </style>
+  

@@ -1,0 +1,80 @@
+---
+import Layout from "../Layouts/Layout.astro";
+---
+<Layout>
+
+    <div class="bg-gradient-to-r from-white via-yellow-400 to-white shadow-md">
+        <p class="text-4xl text-center font-sans italic mt-10 mb-40 p-8"><strong>Podes descargar</strong> nuestro catálogo desde<a class="underline" href="Aza S.A.S.pdf" download ><strong> Aquí</strong></a></p>
+    </div>
+    <style>
+        .swiper-slide {
+          height: 80px;
+          border-radius: 10px;
+          overflow: hidden;
+          margin-bottom: 40px;
+          
+          }
+        .swiper-slide img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+      </style>
+
+<!-- Contenedor principal de Swiper -->
+<div class="swiper">
+    <!-- Wrapper adicional requerido -->
+    <div class="swiper-wrapper mx-6  mb-8" id="my-slider">
+    
+  <p class="text-center text-xl font-sans italic hover:text-yellow-600 swiper-slide">TRITURADO 6/20 (6 A 20 MM.)</p>  
+  <p class="text-center text-xl font-sans italic hover:text-yellow-600 swiper-slide">TRITURADO 20/63 (20 A 63 MM.)</p>  
+  <p class="text-center text-xl font-sans italic hover:text-yellow-600 swiper-slide">TRITURADO 60/150 (60 A 150 MM.)</p>  
+  <p class="text-center text-xl font-sans italic hover:text-yellow-600 swiper-slide">TRITURADO 0/6 (0 A 6 MM.)</p>  
+  <p class="text-center text-xl font-sans italic hover:text-yellow-600 swiper-slide">TRITURADO 0/20 (0 A 20 MM.)</p>  
+  <p class="text-center text-xl font-sans italic hover:text-yellow-600 swiper-slide">TRITURADO 0/25 (0 A 25 MM.)</p>  
+  <p class="text-center text-xl font-sans italic hover:text-yellow-600 swiper-slide">TRITURADO 0/30 (0 A 30 MM.)</p>  
+  <p class="text-center text-xl font-sans italic hover:text-yellow-600 swiper-slide">TRITURADO 0/38 (0 A 38 MM.)</p>  
+
+    </div>
+
+
+    <script>
+        // Core de Swiper y estilos
+        import Swiper from 'swiper';
+        import 'swiper/css';
+        // Módulo Navigation de Swiper y estilos
+        import { Autoplay, Navigation } from "swiper/modules";
+        import "swiper/css/navigation";
+      
+        // Configurar Swiper
+        const swiper = new Swiper('.swiper', {
+          modules: [Navigation, Autoplay],
+          loop: true,                  // Desplazamiento en bucle
+          slidesPerView: 1,            // Número de slides visibles
+          spaceBetween: 40,            // Espacio entre slides
+          autoplay: {                  // Configuración para desplazamiento automático
+            delay: 3000,               // Tiempo entre slides en ms
+            disableOnInteraction: false,
+          },
+          navigation: {                // Botones de navegación
+            nextEl: '.swiper-button-next',
+            prevEl: '.swiper-button-prev',
+          },
+          breakpoints: {               // Configuración para dispositivos móviles
+            768: { slidesPerView: 2 }, // Menor número de slides en pantallas pequeñas
+            480: { slidesPerView: 1 }  // Solo un slide visible en pantallas muy pequeñas
+          }
+        });
+        // Photoswipe y estilos
+      import PhotoSwipeLightbox from 'photoswipe/lightbox';
+      import 'photoswipe/style.css';
+      
+      // Configurar e inicializar Photoswipe
+      const lightbox = new PhotoSwipeLightbox({
+        gallery: '#my-slider',
+        children: 'a',
+        pswpModule: () => import('photoswipe')
+      });
+      lightbox.init();
+      
+      </script>

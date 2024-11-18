@@ -1,0 +1,106 @@
+<nav id="header" class="shadow-2xl sticky top-0 z-40 w-full flex-none bg-white transition-transform duration-700">
+  <div class="max-w-8xl mx-auto">
+    <div class="py-5">
+      <div class="relative flex items-center">
+        
+        <!-- Botón de menú, movido a la izquierda -->
+        <div class="flex justify-start lg:hidden">
+          <button id="menu-toggle" class="block focus:outline-none">
+            <svg class="w-8 h-8 text-black ml-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Logo -->
+        <div class="relative mb-5 object-cover h-14 w-24 ml-10 ">
+         <a href="/">
+          <img src="https://acortar.link/kO7api" alt="logo aza">
+        </a>
+        </div>
+        <a class="flex-none w-[2.0625rem] overflow-hidden md:w-auto container" href="/"></a>
+        
+        <!-- Navegación principal (oculta en pantallas pequeñas) -->
+        <div class="relative hidden lg:flex items-center ml-auto">
+          <a class="ml-10 flex-none w-[2.0625rem] overflow-hidden md:w-auto container" href="/"></a>
+          <nav class="text-2xl font-sans">
+            <ul class="flex space-x-10 mr-16">
+              <li><a class="hover:text-yellow-400 text-black-200" href="/Nosotros">Nosotros</a></li>
+              <li><a class="hover:text-yellow-400 text-black-200" href="/Materiales">Materiales</a></li>
+              <li><a class="hover:text-yellow-400 text-black-200" href="/Contactenos">Contacto</a></li>
+
+            </ul>          
+          </nav>
+        </div>  
+        
+      </div>
+    </div>
+  </div>
+
+  <!-- Menú móvil oculto -->
+  <div id="menu" class="fixed inset-y-0 left-0 z-40 w-3/4 bg-white text-black transform -translate-x-full transition-transform lg:hidden">
+    <div class="pt-20 px-4">
+      <nav class="text-lg font-semibold italic">
+        <ul class="space-y-4">
+          <li><a class="hover:text-yellow-400 text-black-200" href="/">Inicio</a></li>
+          <li><a class="hover:text-yellow-400 text-black-200" href="/Nosotros">Nosotros</a></li>
+          <li><a class="hover:text-yellow-400 text-black-200" href="/Materiales">Materiales</a></li>
+          <li><a class="hover:text-yellow-400 text-black-200" href="/Contactenos">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+  <div id="menu-overlay" class="fixed inset-0 z-30 bg-black opacity-50 hidden lg:hidden"></div>
+</nav>
+<script>
+        // Detectar el scroll y mostrar/ocultar el botón
+        window.addEventListener("scroll", function() {
+        const scrollToTopBtn = document.getElementById("scrollToTopBtn");
+        const scrollY = window.scrollY;
+
+        // Mostrar el botón después de 200px de desplazamiento
+        if (scrollY > 200) {
+          scrollToTopBtn.classList.remove("hidden");
+          scrollToTopBtn.classList.add("opacity-100");
+        } else {
+          scrollToTopBtn.classList.add("hidden");
+          scrollToTopBtn.classList.remove("opacity-100");
+        }
+      });
+
+      // Desplazar suavemente hacia el inicio cuando se haga clic en el botón
+      document.getElementById("scrollToTopBtn").addEventListener("click", function() {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+      });
+
+    document.addEventListener("scroll", function() {
+  const header = document.getElementById("header");
+  const scrollY = window.scrollY;
+  
+  // Detectar si el usuario está haciendo scroll hacia abajo
+  if (scrollY > 100) {
+    header.classList.add("transform", "-translate-y-full");
+  } else {
+    header.classList.remove("transform", "-translate-y-full");
+  }
+});
+  document.getElementById('menu-toggle').addEventListener('click', function() {
+    var menu = document.getElementById('menu');
+    var overlay = document.getElementById('menu-overlay');
+    var isOpen = menu.classList.contains('translate-x-0');
+    menu.classList.toggle('translate-x-0', !isOpen);
+    menu.classList.toggle('-translate-x-full', isOpen);
+    overlay.classList.toggle('hidden', isOpen);
+  });
+
+  document.getElementById('menu-overlay').addEventListener('click', function() {
+    var menu = document.getElementById('menu');
+    var overlay = document.getElementById('menu-overlay');
+    menu.classList.add('-translate-x-full');
+    menu.classList.remove('translate-x-0');
+    overlay.classList.add('hidden');
+  });
+</script>

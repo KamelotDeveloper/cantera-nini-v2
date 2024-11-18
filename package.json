@@ -10,6 +10,8 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^4.16.7"
+    "astro": "^4.16.7",
+    "photoswipe": "^5.4.4",
+    "swiper": "^11.1.14"
   }
 }

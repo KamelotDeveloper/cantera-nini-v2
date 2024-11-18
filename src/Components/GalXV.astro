@@ -1,0 +1,87 @@
+---
+import 'photoswipe/style.css'
+---
+<h2 class="text-3xl text-center font-semibold italic mb-20">Galeria</h2>
+
+<h4 class="text-2xl text-center font-semibold italic underline">Fifteen</h4>
+
+<div class="pswp-example__preview docs-styled-scrollbar" role="region" aria-label="Vista previa del código">
+    <div class="grid grid-cols-1 md:grid-cols-3 mt-10 mb-60 gap-6 p-8" id="gallery">
+        <!-- 1 -->
+    <a href="https://acortar.link/660A5V"
+         data-pswp-width="2500" 
+         data-pswp-height="2500" 
+         target="_blank">
+      <img class="" src="https://acortar.link/660A5V" alt="">
+    </a>
+    <!-- 2 -->
+    <a href="https://acortar.link/mbt13Z"
+         data-pswp-width="2500" 
+         data-pswp-height="2500" 
+         target="_blank">
+      <img class="" src="https://acortar.link/mbt13Z" alt="">
+    </a>
+    <!-- 3 -->
+    <a href="https://acortar.link/ByBQMn"
+         data-pswp-width="2500" 
+         data-pswp-height="2500" 
+         target="_blank">
+      <img class="" src="https://acortar.link/ByBQMn" alt="">
+    </a>
+    <!-- 4 -->
+    <a href="https://acortar.link/ST9bFD"
+         data-pswp-width="2500" 
+         data-pswp-height="2500" 
+         target="_blank">
+       <img class="" src="https://acortar.link/ST9bFD" alt="">
+    </a>
+    <!-- 5 -->
+    <a href="https://acortar.link/ZuR0TB"
+         data-pswp-width="2500" 
+         data-pswp-height="2500" 
+         target="_blank">
+       <img class="" src="https://acortar.link/ZuR0TB" alt="">
+    </a>
+    <!-- 6 -->
+    <a href="https://acortar.link/M1i0Xg"
+         data-pswp-width="2500" 
+         data-pswp-height="2500" 
+         target="_blank">
+       <img class="" src="https://acortar.link/M1i0Xg" alt="">
+    </a>
+    <!-- 7 -->
+    <a href="https://acortar.link/eaLwAj"
+         data-pswp-width="2500" 
+         data-pswp-height="2500" 
+         target="_blank">
+       <img class="" src="https://acortar.link/eaLwAj" alt="">
+    </a>
+    <!-- 8 -->
+    <a href="https://acortar.link/oycEjd"
+         data-pswp-width="2500" 
+         data-pswp-height="2500" 
+         target="_blank">
+       <img class="" src="https://acortar.link/oycEjd" alt="">
+    </a>
+    <!-- 8 -->
+    <a href="https://acortar.link/2DXLyL"
+         data-pswp-width="2500" 
+         data-pswp-height="2500" 
+         target="_blank">
+       <img class="" src="https://acortar.link/2DXLyL" alt="">
+    </a>
+   
+    </div>
+    
+    <script>
+
+        import PhotoSwipeLightbox from 'photoswipe/lightbox';
+        
+        const lightbox = new PhotoSwipeLightbox({
+          gallery: '#gallery',
+          children: 'a',
+          pswpModule: () => import('photoswipe')
+        });
+        lightbox.init();
+        
+    </script>
