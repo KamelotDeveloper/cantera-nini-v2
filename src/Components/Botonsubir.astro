@@ -1,42 +1,4 @@
-      <!-- Botón de subir -->
-      <div class="absolut">
-      <button id="scrollToTopBtn" class="hidden fixed right-8 bg-yellow-500 text-black px-4 py-2 rounded-full shadow-lg focus:outline-none transition-opacity duration-300 opacity-0 hover:bg-yellow-600">
-        ↑ Subir
-      </button>
-    </div>
+
     <script>
-              // Detectar el scroll y mostrar/ocultar el botón
-              window.addEventListener("scroll", function() {
-        const scrollToTopBtn = document.getElementById("scrollToTopBtn");
-        const scrollY = window.scrollY;
 
-        // Mostrar el botón después de 200px de desplazamiento
-        if (scrollY > 200) {
-          scrollToTopBtn.classList.remove("hidden");
-          scrollToTopBtn.classList.add("opacity-100");
-        } else {
-          scrollToTopBtn.classList.add("hidden");
-          scrollToTopBtn.classList.remove("opacity-100");
-        }
-      });
-
-      // Desplazar suavemente hacia el inicio cuando se haga clic en el botón
-      document.getElementById("scrollToTopBtn").addEventListener("click", function() {
-        window.scrollTo({
-          top: 0,
-          behavior: "smooth"
-        });
-      });
-
-    document.addEventListener("scroll", function() {
-  const header = document.getElementById("header");
-  const scrollY = window.scrollY;
-  
-  // Detectar si el usuario está haciendo scroll hacia abajo
-  if (scrollY > 100) {
-    header.classList.add("transform", "-translate-y-full");
-  } else {
-    header.classList.remove("transform", "-translate-y-full");
-  }
-});
     </script>
