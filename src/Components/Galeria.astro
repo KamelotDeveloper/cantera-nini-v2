@@ -1,44 +1,108 @@
 ---
-const fotos = [
-  { src: "/1.jpeg", w: 1200, h: 1600, alt: "Cantera - imagen 1" },
-  { src: "/2.jpeg", w: 1200, h: 1600, alt: "Cantera - imagen 2" },
-  { src: "/3.jpeg", w: 1200, h: 1600, alt: "Cantera - imagen 3" },
-  { src: "/4.jpeg", w: 1200, h: 1600, alt: "Cantera - imagen 4" },
-  { src: "/5.jpeg", w: 1200, h: 1600, alt: "Cantera - imagen 5" },
-  { src: "/6.jpeg", w: 1200, h: 1600, alt: "Cantera - imagen 6" },
-  { src: "/7.jpeg", w: 1200, h: 1600, alt: "Cantera - imagen 7" },
-  { src: "/WhatsApp Image 2024-11-11 at 17.51.58.jpeg", w: 720, h: 1280, alt: "Trabajo / equipo" },
+/**
+ * Galería interactiva: Swiper (slider) + PhotoSwipe (lightbox)
+ * Requisitos:
+ * - npm i photoswipe swiper
+ * - Imágenes en /public/galeria (o ajustá rutas)
+ *
+ * IMPORTANTE: PhotoSwipe necesita width/height.
+ * Poné dimensiones reales para cada imagen (recomendado).
+ */
+const images = [
+  { src: "/galeria/1.jpg", w: 1600, h: 1067, alt: "Galería 1" },
+  { src: "/galeria/2.jpg", w: 1600, h: 1067, alt: "Galería 2" },
+  { src: "/galeria/3.jpg", w: 1600, h: 1067, alt: "Galería 3" },
+  { src: "/galeria/4.jpg", w: 1600, h: 1067, alt: "Galería 4" },
 ];
 ---
 
-<div id="galeria" class="grid gap-4 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">
-  {fotos.map((f) => (
-    <a
-      class="group block rounded-2xl overflow-hidden bg-white border border-gray-100 shadow hover:shadow-md transition"
-      href={f.src}
-      data-pswp-width={f.w}
-      data-pswp-height={f.h}
-    >
-      <img
-        src={f.src}
-        alt={f.alt}
-        class="w-full h-40 sm:h-44 lg:h-48 object-cover group-hover:scale-[1.02] transition-transform"
-        loading="lazy"
-        decoding="async"
-      />
-    </a>
-  ))}
-</div>
+<section class="mx-auto max-w-6xl px-4 py-10">
+  <div class="flex items-end justify-between gap-4 mb-6">
+    <div>
+      <h2 class="text-2xl font-semibold tracking-tight">Galería</h2>
+      <p class="text-sm text-neutral-600">Tocá una imagen para verla en grande.</p>
+    </div>
+    <div class="hidden sm:flex gap-2">
+      <button class="gal-prev rounded-xl border px-3 py-2 text-sm hover:bg-neutral-50" type="button" aria-label="Anterior">
+        ←
+      </button>
+      <button class="gal-next rounded-xl border px-3 py-2 text-sm hover:bg-neutral-50" type="button" aria-label="Siguiente">
+        →
+      </button>
+    </div>
+  </div>
 
-<script type="module">
-  import PhotoSwipeLightbox from 'photoswipe/lightbox';
-  import 'photoswipe/style.css';
+  <!-- PhotoSwipe necesita que el contenedor tenga un selector estable -->
+  <div id="gallery" class="pswp-gallery">
+    <div class="swiper gal-swiper">
+      <div class="swiper-wrapper">
+        {images.map((img) => (
+          <div class="swiper-slide">
+            <!-- El <a> es el "item" de PhotoSwipe -->
+            <a
+              href={img.src}
+              data-pswp-width={img.w}
+              data-pswp-height={img.h}
+              class="block overflow-hidden rounded-2xl border bg-white shadow-sm"
+            >
+              <img
+                src={img.src}
+                alt={img.alt}
+                loading="lazy"
+                class="h-64 w-full object-cover transition-transform duration-300 hover:scale-[1.02]"
+              />
+            </a>
+          </div>
+        ))}
+      </div>
 
-  const lightbox = new PhotoSwipeLightbox({
-    gallery: '#galeria',
-    children: 'a',
-    pswpModule: () => import('photoswipe')
-  });
+      <div class="swiper-pagination mt-4"></div>
+    </div>
+  </div>
+</section>
 
-  lightbox.init();
+<!-- CSS de Swiper + PhotoSwipe -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+<link rel="stylesheet" href="https://unpkg.com/photoswipe@5/dist/photoswipe.css" />
+
+<!-- JS: Swiper + PhotoSwipe -->
+<script is:inline>
+  // Swiper via CDN (rápido y estable)
+  const loadScript = (src) =>
+    new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = src;
+      s.onload = resolve;
+      s.onerror = reject;
+      document.head.appendChild(s);
+    });
+
+  (async () => {
+    // 1) Swiper
+    await loadScript("https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js");
+
+    const swiper = new window.Swiper(".gal-swiper", {
+      slidesPerView: 1.1,
+      spaceBetween: 12,
+      loop: false,
+      pagination: { el: ".swiper-pagination", clickable: true },
+      navigation: { nextEl: ".gal-next", prevEl: ".gal-prev" },
+      breakpoints: {
+        640: { slidesPerView: 2.1, spaceBetween: 16 },
+        1024: { slidesPerView: 3.1, spaceBetween: 18 },
+      },
+    });
+
+    // 2) PhotoSwipe (ESM)
+    const { default: PhotoSwipeLightbox } = await import("photoswipe/lightbox");
+
+    const lightbox = new PhotoSwipeLightbox({
+      gallery: "#gallery",
+      children: "a",
+      pswpModule: () => import("photoswipe"),
+    });
+
+    lightbox.init();
+  })();
 </script>
+
