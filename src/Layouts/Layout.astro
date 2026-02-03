@@ -1,140 +1,153 @@
 ---
 import Barnav from "../Components/Barnav.astro";
-import Botonsubir from "../Components/Botonsubir.astro";
-import Clippath from "../Components/Clippath.astro";
 import Footer from "../Components/Footer.astro";
-
-const{currentLocale} = Astro;
-console.log({currentLocale});
 ---
-<!DOCTYPE html>
+
+<!doctype html>
 <html lang="es">
   <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Canteras Nini Aza.sas</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css">
-    <main class="flex ">
-      
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Canteras Nini | Aza S.A.S.</title>
+    <meta name="description" content="Piedra granítica para construcción y obras viales. Materiales seleccionados desde Cantera Nini. Asesoramiento y entregas en la región." />
+
+    <!-- Tailwind (CDN) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" />
+
+    <!-- Tipografías -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
 
     <style>
-      .whatsapp-btn {
-        position: fixed;
-        bottom: 2rem;
-        right: 2rem;
-        z-index: 50;
-        animation: pulse 2s infinite alternate;
-      }
-      
-      body {
-        background-color: rgb(245, 247, 241);
-        background-size: screen;
-        background-size:auto
+      :root{
+        --bg: #f5f7f1;
+        --text: #0f172a;
+        --muted: #475569;
+        --brand: #f59e0b; /* yellow-500 */
+        --brand-dark: #b45309; /* yellow-700 */
       }
 
-      @keyframes pulse {
-        0% {
-          transform: scale(1);
-        }
-        100% {
-          transform: scale(1.1);
-        }
+      html{ scroll-behavior: smooth; }
+      body{
+        background: var(--bg);
+        color: var(--text);
+        font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+        text-rendering: optimizeLegibility;
       }
-      .Instagram-btn {
+      h1,h2,h3,h4{ font-family: Poppins, Inter, system-ui; }
+
+      /* Accesibilidad: foco visible consistente */
+      :focus{ outline: none; }
+      :focus-visible{
+        outline: 3px solid rgba(245,158,11,.55);
+        outline-offset: 3px;
+        border-radius: 10px;
+      }
+
+      /* Botones flotantes */
+      .float-btn{
         position: fixed;
-        bottom: 6rem;
-        right: 2rem;
+        right: 1.25rem;
         z-index: 50;
-        animation: pulse 2s infinite alternate;
+        filter: drop-shadow(0 10px 12px rgba(0,0,0,.12));
       }
-      @keyframes pulse {
-        0% {
-          transform: scale(1);
-        }
-        100% {
-          transform: scale(1.1);
-        }
+      .float-btn img{ display:block; }
+
+      .whatsapp-btn{ bottom: 1.25rem; }
+      .instagram-btn{ bottom: 5.15rem; }
+
+      /* Botón subir */
+      #scrollToTopBtn{
+        transition: opacity .25s ease, transform .25s ease;
+      }
+
+      /* Animación sutil */
+      @keyframes fadeInUp{
+        from{ opacity:0; transform: translateY(10px); }
+        to{ opacity:1; transform: translateY(0); }
+      }
+      .fade-in-up{ animation: fadeInUp .6s ease-out both; }
+
+      @media (prefers-reduced-motion: reduce){
+        html{ scroll-behavior:auto; }
+        .fade-in-up{ animation:none; }
       }
     </style>
   </head>
-  <Barnav />   
-<Clippath/> 
 
-  <body class=""> 
-         <!-- Botón de subir -->
-<div class="fixed bottom-40 right-8 z-50">
-  <button
-    id="scrollToTopBtn"
-    class="hidden bg-yellow-500 text-black px-4 py-2 rounded-full shadow-lg focus:outline-none transition-opacity duration-300 opacity-0 hover:bg-yellow-600 mb-4"
-  >
-    ↑ Subir
-  </button>
-</div>
-    <!-- foto cuerpo -->
-    <div class="mb-5 shadow-xl sm:w-screen">
-      <img src="https://firebasestorage.googleapis.com/v0/b/canteras-nini.appspot.com/o/indexlogo.jpg?alt=media&token=b0e2b8ff-b395-43fd-ae0f-45df4ae002e2" alt="canteras nini">
-  </div>
-   <!-- Botón de Instagram -->
-   <a href="https://www.instagram.com/cantera_nini/" target="_blank" class="Instagram-btn sm:z-0">
-    <img src="https://firebasestorage.googleapis.com/v0/b/canteras-nini.appspot.com/o/Instagram-logo.png?alt=media&token=c1dcdeb9-963d-4f9c-9cb7-6521af8d2fe6" alt="WhatsApp" class="w-16 h-16">
-  </a> 
-    
-    <!-- Botón de WhatsApp -->
-    <a href="https://wa.me/message/CI7AFBF3IJAMD1" target="_blank" class="whatsapp-btn sm:z-0">
-      <img src="https://firebasestorage.googleapis.com/v0/b/canteras-nini.appspot.com/o/whatssapp-logo.png?alt=media&token=be05d41f-939e-4476-b163-08e17b7409e0" alt="WhatsApp" class="w-14 h-12">
-    </a> 
-    <!-- Botón de Instagram -->
-    <!-- <a href="https://www.instagram.com/cantera_nini/" target="_blank" class="Instagram-btn">
-      <img src="Instagram-logo.png" alt="Instagram" class="w-16 h-16">
-    </a>  -->
-   
-      <slot>  </slot>
-   
-      <script>
-                        // Detectar el scroll y mostrar/ocultar el botón
-                        window.addEventListener("scroll", function() {
-        const scrollToTopBtn = document.getElementById("scrollToTopBtn");
-        const scrollY = window.scrollY;
+  <body>
+    <a href="#contenido" class="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 bg-white px-4 py-2 rounded-md shadow">
+      Saltar al contenido
+    </a>
 
-        // Mostrar el botón después de 200px de desplazamiento
-        if (scrollY > 200) {
-          scrollToTopBtn.classList.remove("hidden");
-          scrollToTopBtn.classList.add("opacity-100");
+    <header>
+      <Barnav />
+    </header>
+
+    <!-- Hero (imagen) -->
+    <div class="shadow-xl">
+      <img
+        src="/indexlogo.jpg"
+        alt="Cantera Nini - Aza S.A.S."
+        class="w-full h-auto object-cover"
+        loading="eager"
+        decoding="async"
+      />
+    </div>
+
+    <!-- Botón subir -->
+    <div class="fixed bottom-40 right-5 z-50">
+      <button
+        id="scrollToTopBtn"
+        class="hidden bg-yellow-500 text-black px-4 py-2 rounded-full shadow-lg focus:outline-none opacity-0 hover:bg-yellow-600"
+        aria-label="Volver arriba"
+        type="button"
+      >
+        ↑ Subir
+      </button>
+    </div>
+
+    <!-- Botón Instagram -->
+    <a href="https://www.instagram.com/cantera_nini/" target="_blank" rel="noreferrer" class="float-btn instagram-btn" aria-label="Abrir Instagram">
+      <img src="/Instagram-logo.png" alt="" class="w-14 h-14" loading="lazy" decoding="async" />
+    </a>
+
+    <!-- Botón WhatsApp -->
+    <a href="https://wa.me/message/CI7AFBF3IJAMD1" target="_blank" rel="noreferrer" class="float-btn whatsapp-btn" aria-label="Escribir por WhatsApp">
+      <img src="/whatssapp-logo.png" alt="" class="w-14 h-14" loading="lazy" decoding="async" />
+    </a>
+
+    <main id="contenido" class="min-h-screen">
+      <slot />
+    </main>
+
+    <Footer />
+
+    <script>
+      // Subir arriba (visible al scrollear)
+      window.addEventListener("scroll", function() {
+        const btn = document.getElementById("scrollToTopBtn");
+        if (!btn) return;
+        const y = window.scrollY || 0;
+        if (y > 250) {
+          btn.classList.remove("hidden");
+          requestAnimationFrame(() => {
+            btn.classList.add("opacity-100");
+          });
         } else {
-          scrollToTopBtn.classList.add("hidden");
-          scrollToTopBtn.classList.remove("opacity-100");
+          btn.classList.remove("opacity-100");
+          btn.classList.add("hidden");
         }
       });
 
-      // Desplazar suavemente hacia el inicio cuando se haga clic en el botón
-      document.getElementById("scrollToTopBtn").addEventListener("click", function() {
-        window.scrollTo({
-          top: 0,
-          behavior: "smooth"
+      document.addEventListener("DOMContentLoaded", function() {
+        const btn = document.getElementById("scrollToTopBtn");
+        if (!btn) return;
+        btn.addEventListener("click", function() {
+          window.scrollTo({ top: 0, behavior: "smooth" });
         });
       });
-
-    document.addEventListener("scroll", function() {
-  const header = document.getElementById("header");
-  const scrollY = window.scrollY;
-  
-  // Detectar si el usuario está haciendo scroll hacia abajo
-  if (scrollY > 100) {
-    header.classList.add("transform", "-translate-y-full");
-  } else {
-    header.classList.remove("transform", "-translate-y-full");
-  }
-});
-        document.addEventListener('DOMContentLoaded', function() {
-            document.getElementById('menu-button').addEventListener('click', function() {
-                var menu = document.getElementById('menu');
-                menu.classList.toggle('hidden');
-            });
-        });
     </script>
-  </main>
-
-</body>
-<Footer>
-
+  </body>
 </html>

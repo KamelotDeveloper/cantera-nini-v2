@@ -2,33 +2,71 @@
 import Layout from "../Layouts/Layout.astro";
 import Galeria from "../Components/Galeria.astro";
 ---
+
 <Layout>
-    <div class="bg-gradient-to-r from-white via-yellow-400 to-white shadow-md">
-        <p class="text-4xl text-center font-sans italic mb-10 p-8"><strong>¿Quiénes</strong> somos?</p>
+  <section class="bg-yellow-400">
+    <div class="max-w-6xl mx-auto px-4 py-10">
+      <h1 class="text-3xl md:text-4xl font-bold text-gray-900">Quiénes somos</h1>
+      <p class="mt-3 text-gray-800 text-base md:text-lg leading-relaxed max-w-3xl">
+        Una empresa cordobesa con foco en calidad, trazabilidad del material y atención directa al cliente.
+      </p>
     </div>
-    <div class="fade-in-left">
-        <h4 class="m-10 text-center text-2xl font-sans italic mb-5"><strong class="underline">Nuestra Historia</strong></h4>
-        <p class="m-10 text-2xl text-left font-sans italic mb-10 lg:px-24">Nuestra empresa fue fundada en la ciudad cordobesa de Almafuerte, con el objetivo de explotar la roca granítica, evolucionó adquiriendo nuevas tecnologías y mejorando aún más los antiguos procesos de extracción y producción. Actualmente, Aza S.A.S realiza todo el proceso de explotación, desde la extracción de la materia prima hasta el expendio del producto a terceros. La cantera en producción es “CANTERA NINI” ubicada en Los Cóndores. A medida que nos establecimos como una de las principales referencias en la industria de la construcción, por la historia de extracción en nuestra Cantera, nos enorgullece seguir manteniendo siempre los altos estándares de calidad que caracterizan al material extraído en esta zona.</p>
+  </section>
+
+  <section class="max-w-6xl mx-auto px-4 py-12">
+    <div class="grid gap-8 lg:grid-cols-3 items-start">
+      <div class="lg:col-span-2 fade-in-up">
+        <h2 class="text-2xl font-bold text-gray-900">Nuestra historia</h2>
+        <p class="mt-4 text-gray-700 leading-relaxed">
+          Nuestra empresa fue fundada en la ciudad cordobesa de Almafuerte, con el objetivo de explotar la roca granítica.
+          Con el tiempo evolucionó incorporando nuevas tecnologías y mejorando procesos de extracción y producción.
+          Actualmente, Aza S.A.S realiza todo el proceso de explotación: desde la extracción de la materia prima hasta el
+          expendio del producto a terceros. La cantera en producción es “Cantera Nini”, ubicada en Los Cóndores.
+          A medida que nos establecimos como una de las principales referencias en la industria de la construcción, nos
+          enorgullece mantener los altos estándares de calidad que caracterizan al material extraído en esta zona.
+        </p>
+
+        <div class="mt-8 grid gap-4 sm:grid-cols-2">
+          <div class="bg-white rounded-2xl shadow p-6 border border-gray-100">
+            <p class="font-semibold text-gray-900">Calidad del material</p>
+            <p class="mt-1 text-sm text-gray-600">Selección y control para una mezcla más consistente.</p>
+          </div>
+          <div class="bg-white rounded-2xl shadow p-6 border border-gray-100">
+            <p class="font-semibold text-gray-900">Proceso completo</p>
+            <p class="mt-1 text-sm text-gray-600">Extracción, producción y entrega con seguimiento.</p>
+          </div>
+        </div>
+
+        <div class="mt-8 flex flex-col sm:flex-row gap-3">
+          <a class="inline-flex items-center justify-center px-6 py-3 rounded-full bg-yellow-500 hover:bg-yellow-600 text-black font-semibold"
+             href="/Materiales">
+            Ver materiales
+          </a>
+          <a class="inline-flex items-center justify-center px-6 py-3 rounded-full border border-gray-200 bg-white hover:bg-gray-50 text-gray-900 font-semibold"
+             href="https://wa.me/message/CI7AFBF3IJAMD1" target="_blank" rel="noreferrer">
+            Hablar con un asesor
+          </a>
+        </div>
+      </div>
+
+      <aside class="bg-white rounded-2xl shadow border border-gray-100 p-6">
+        <h3 class="text-lg font-bold text-gray-900">Ubicación</h3>
+        <p class="mt-2 text-sm text-gray-600">Los Cóndores, Córdoba. Consultanos por entregas en la región.</p>
+        <div class="mt-5">
+          <a class="inline-flex items-center justify-center w-full px-4 py-3 rounded-xl bg-gray-900 text-white font-semibold hover:bg-black"
+             href="/Contactenos">
+            Contacto
+          </a>
+        </div>
+      </aside>
     </div>
-<p class="text-center text-2xl font-sans italic mb-10 bg-gradient-to-r from-white via-yellow-400 to-white p-4 mb-5"></p>
+  </section>
 
-<Galeria></Galeria>
-
-<style>
-    /* Define la animación fadeInLeft */
-    @keyframes fadeInLeft {
-      0% {
-        opacity: 0;
-        transform: translateX(-20px);
-      }
-      100% {
-        opacity: 1;
-        transform: translateX(0);
-      }
-    }
-    
-    /* Aplica la animación a una clase personalizada */
-    .fade-in-left {
-      animation: fadeInLeft 1.5s ease-out forwards;
-    }
-    </style>
+  <section class="max-w-6xl mx-auto px-4 pb-12">
+    <h2 class="text-2xl font-bold text-gray-900">Imágenes</h2>
+    <p class="mt-1 text-gray-600">Cantera, equipos y trabajos.</p>
+    <div class="mt-6">
+      <Galeria />
+    </div>
+  </section>
+</Layout>
