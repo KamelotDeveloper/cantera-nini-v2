@@ -1,0 +1,130 @@
+---
+// Process — 4 numbered steps showing how we work, with inline SVG icons
+// Stagger fade-in-up on scroll via data-reveal attributes
+
+const steps = [
+  {
+    number: '01',
+    title: 'Consultá tu necesidad',
+    description: 'Contanos qué material y volumen necesitás para tu obra.',
+  },
+  {
+    number: '02',
+    title: 'Armamos tu presupuesto',
+    description: 'Te enviamos el presupuesto sin compromiso con el mejor precio.',
+  },
+  {
+    number: '03',
+    title: 'Programamos la entrega',
+    description: 'Coordinamos el flete a tu obra en el día y horario que prefieras.',
+  },
+  {
+    number: '04',
+    title: 'Recibís en tu obra',
+    description: 'Recibís el material y arrancás tu proyecto sin demoras.',
+  },
+];
+---
+
+<section id="proceso" class="bg-carbon py-20 md:py-28">
+  <div class="container-section">
+    <!-- Section header -->
+    <div class="text-center mb-16">
+      <h2 class="font-heading text-4xl md:text-5xl text-white mb-4">
+        ¿Cómo trabajamos?
+      </h2>
+      <p class="text-gray-400 text-lg max-w-xl mx-auto">
+        Proceso simple y transparente, de la consulta a la entrega
+      </p>
+    </div>
+
+    <!-- Steps grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6">
+      {steps.map((step, i) => (
+        <div
+          class="text-center group"
+          data-reveal
+          style={`transition-delay: ${i * 150}ms`}
+        >
+          <!-- Step number -->
+          <div class="text-6xl md:text-7xl font-heading text-white/10 leading-none mb-6">
+            {step.number}
+          </div>
+
+          <!-- Icon -->
+          <div class="flex justify-center mb-5">
+            <div class="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors duration-300">
+              {i === 0 && (
+                <!-- MessageSquare -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-primary" aria-hidden="true">
+                  <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"></path>
+                </svg>
+              )}
+              {i === 1 && (
+                <!-- Calculator -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-primary" aria-hidden="true">
+                  <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+                  <line x1="8" y1="6" x2="16" y2="6"></line>
+                  <line x1="8" y1="10" x2="8" y2="10.01"></line>
+                  <line x1="12" y1="10" x2="12" y2="10.01"></line>
+                  <line x1="16" y1="10" x2="16" y2="10.01"></line>
+                  <line x1="8" y1="14" x2="8" y2="14.01"></line>
+                  <line x1="12" y1="14" x2="12" y2="14.01"></line>
+                  <line x1="16" y1="14" x2="16" y2="14.01"></line>
+                  <line x1="8" y1="18" x2="16" y2="18"></line>
+                </svg>
+              )}
+              {i === 2 && (
+                <!-- Truck -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-primary" aria-hidden="true">
+                  <rect x="1" y="3" width="15" height="13"></rect>
+                  <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                  <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                  <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                </svg>
+              )}
+              {i === 3 && (
+                <!-- CheckCircle -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-primary" aria-hidden="true">
+                  <path d="M22 11.08V12a10 10 0 11-5.93-9.14"></path>
+                  <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+              )}
+            </div>
+          </div>
+
+          <!-- Title -->
+          <h3 class="font-heading text-lg text-white mb-3">
+            {step.title}
+          </h3>
+
+          <!-- Description -->
+          <p class="text-gray-400 text-sm leading-relaxed max-w-xs mx-auto">
+            {step.description}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+
+  [data-reveal].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-reveal] {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+</style>

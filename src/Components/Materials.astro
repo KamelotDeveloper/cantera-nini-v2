@@ -1,0 +1,105 @@
+---
+// Materials — 3 product cards at #materiales anchor, responsive grid
+// Data defined in frontmatter as array of objects
+
+const whatsappUrl = 'https://wa.me/5493515096385';
+
+const materials = [
+  {
+    title: 'Piedra triturada (arrocillo)',
+    description:
+      'Árido de granulometría controlada, ideal para una amplia variedad de aplicaciones en construcción y obra civil.',
+    image: '/triturado1.jpg',
+    uses: ['Drenajes y sub-drenajes', 'Preparación de hormigón', 'Bases y sub-bases', 'Caminos y accesos'],
+  },
+  {
+    title: 'Mezcla de hormigón',
+    description:
+      'Combinación balanceada de agregados finos y gruesos lista para usar en obras de construcción general.',
+    image: '/triturado2.jpg',
+    uses: ['Construcción general', 'Losas y contrapisos', 'Columnas y vigas', 'Veredas y patios'],
+  },
+  {
+    title: 'Material de vialidad',
+    description:
+      'Agregado especialmente seleccionado para obras viales, con la compactación y resistencia que exige cada proyecto.',
+    image: '/triturado3.jpg',
+    uses: ['Bases de caminos', 'Sub-bases viales', 'Rellenos estructurales', 'Estabilización de suelos'],
+  },
+];
+---
+
+<section id="materiales" class="bg-surface py-20 md:py-28">
+  <div class="container-section">
+    <!-- Section header -->
+    <div class="text-center mb-14">
+      <h2 class="font-heading text-4xl md:text-5xl text-text-primary mb-4">
+        Nuestros materiales
+      </h2>
+      <p class="text-text-secondary text-lg max-w-xl mx-auto">
+        Granulometrías para mezcla y obra vial
+      </p>
+    </div>
+
+    <!-- Cards grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {materials.map((material) => (
+        <article class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col">
+          <!-- Image container -->
+          <div class="aspect-[4/3] overflow-hidden">
+            <img
+              src={material.image}
+              alt={material.title}
+              width="400"
+              height="300"
+              class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+              loading="lazy"
+            />
+          </div>
+
+          <!-- Card body -->
+          <div class="p-6 flex flex-col flex-1">
+            <h3 class="font-heading text-xl text-text-primary mb-3">
+              {material.title}
+            </h3>
+            <p class="text-text-secondary text-sm leading-relaxed mb-4">
+              {material.description}
+            </p>
+
+            <!-- Uses list -->
+            <ul class="space-y-1.5 mb-6 flex-1">
+              {material.uses.map((use) => (
+                <li class="flex items-start gap-2 text-sm text-text-secondary">
+                  <svg
+                    class="w-4 h-4 mt-0.5 text-primary shrink-0"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    aria-hidden="true"
+                  >
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  {use}
+                </li>
+              ))}
+            </ul>
+
+            <!-- CTA -->
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 bg-primary text-carbon px-6 py-3 rounded-full font-bold text-sm hover:scale-105 transition-transform duration-200 mt-auto"
+            >
+              Consultar disponibilidad
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

@@ -31,12 +31,12 @@ Chain strategy: pending
 
 ## Phase 2: Static Section Components
 
-- [ ] 2.1 Create `src/components/Header.astro`: fixed header, transparent→carbon on scroll, hamburger nav <768px, inline scroll script
-- [ ] 2.2 Create `src/components/Hero.astro`: full-viewport bg image, H1 "Materiales de cantera para obras que duran", 2 CTAs
-- [ ] 2.3 Create `src/components/Materials.astro`: 3 cards at `#materiales`, SVG icons, responsive 1→3 col grid
-- [ ] 2.4 Create `src/components/Process.astro`: 4 numbered steps, inline SVGs, stacked→4×1 row at lg
-- [ ] 2.5 Create `src/components/CoverageZone.astro`: text paragraph + Google Maps iframe + CTA button
-- [ ] 2.6 Create `src/components/FinalCta.astro` + `Footer.astro` + `WhatsAppButton.astro`: yellow CTA, 3-col footer, fixed WA button
+- [x] 2.1 Create `src/components/Header.astro`: fixed header, transparent→carbon on scroll, hamburger nav <768px, inline scroll script
+- [x] 2.2 Create `src/components/Hero.astro`: full-viewport bg image, H1 "Materiales de cantera para obras que duran", 2 CTAs
+- [x] 2.3 Create `src/components/Materials.astro`: 3 cards at `#materiales`, SVG icons, responsive 1→3 col grid
+- [x] 2.4 Create `src/components/Process.astro`: 4 numbered steps, inline SVGs, stacked→4×1 row at lg
+- [x] 2.5 Create `src/components/CoverageZone.astro`: text paragraph + Google Maps iframe + CTA button
+- [x] 2.6 Create `src/components/FinalCta.astro` + `Footer.astro` + `WhatsAppButton.astro`: yellow CTA, 3-col footer, fixed WA button
 
 ## Phase 3: Interactive Components
 

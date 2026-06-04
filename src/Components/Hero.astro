@@ -1,0 +1,63 @@
+---
+// Hero — full-viewport hero section with background image, dark overlay, H1 + 2 CTAs
+// Static component — no JS required
+
+const whatsappUrl = 'https://wa.me/5493515096385';
+const heroBg = '/indexlogo.jpg';
+---
+
+<section
+  id="inicio"
+  class="relative min-h-screen flex items-center overflow-hidden"
+>
+  <!-- Background image -->
+  <img
+    src={heroBg}
+    alt=""
+    class="absolute inset-0 w-full h-full object-cover"
+    width="1920"
+    height="1080"
+    fetchpriority="high"
+    loading="eager"
+  />
+
+  <!-- Gradient overlay -->
+  <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/80"></div>
+
+  <!-- Content -->
+  <div class="relative z-10 w-full">
+    <div class="container-section py-20 md:py-32">
+      <div class="max-w-3xl">
+        <!-- H1 -->
+        <h1 class="font-heading text-5xl sm:text-6xl md:text-7xl leading-tight text-white mb-6">
+          Materiales de cantera para
+          <span class="text-primary">obras que duran</span>
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="text-lg md:text-xl text-white/80 leading-relaxed mb-10 max-w-2xl">
+          Venta de piedra triturada, mezcla de hormigón y material de vialidad.
+          Entregas en obra en Córdoba y zonas aledañas.
+        </p>
+
+        <!-- CTAs -->
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 bg-primary text-carbon px-8 py-4 rounded-full font-bold text-base hover:scale-105 transition-transform duration-200 shadow-lg"
+          >
+            Cotizar por WhatsApp
+          </a>
+          <a
+            href="#materiales"
+            class="inline-flex items-center justify-center gap-2 border-2 border-white text-white px-8 py-4 rounded-full font-bold text-base hover:scale-105 transition-transform duration-200 hover:bg-white/10"
+          >
+            Ver materiales
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
