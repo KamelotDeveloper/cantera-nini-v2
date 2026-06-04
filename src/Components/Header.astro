@@ -19,15 +19,19 @@ const whatsappUrl = 'https://wa.me/5493515096385';
 >
   <div class="container-section flex items-center justify-between h-16 md:h-20">
     <!-- Logo -->
-    <a href="/" class="shrink-0" aria-label="Cantera Nini — Ir al inicio">
+    <a href="/" class="flex items-center gap-3 shrink-0 group" aria-label="Cantera Nini — Ir al inicio">
       <img
         src="/logo.jpg"
-        alt="Cantera Nini"
+        alt=""
         width="120"
         height="60"
-        class="h-10 md:h-12 w-auto"
+        class="h-9 md:h-11 w-auto rounded-full ring-2 ring-primary/50 group-hover:ring-primary transition-all duration-300"
         loading="eager"
       />
+      <div class="flex flex-col leading-tight">
+        <span class="text-white font-heading text-base md:text-lg tracking-wide">Cantera Nini</span>
+        <span class="text-primary text-[10px] md:text-xs font-medium tracking-widest uppercase">Materiales desde la cantera</span>
+      </div>
     </a>
 
     <!-- Desktop navigation -->
