@@ -1,0 +1,99 @@
+---
+// StatsStrip — 4 statistics in responsive grid with animated counters
+// IntersectionObserver + requestAnimationFrame triggers count-up on scroll
+// Single-fire guard ensures animation runs only once
+
+const stats = [
+  { value: 15, suffix: '+', label: 'Años de experiencia' },
+  { value: 3, suffix: '', label: 'Líneas de producción' },
+  { value: null, display: 'Entrega', label: 'En obra', type: 'text' },
+  { value: null, display: 'Córdoba', label: 'Y zonas aledañas', type: 'text' },
+];
+---
+
+<section
+  data-reveal
+  class="bg-stone text-white py-16 md:py-20"
+>
+  <div class="container-section">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12">
+      {stats.map((stat, i) => (
+        <div class="text-center">
+          {stat.type === 'text' ? (
+            <>
+              <div class="font-heading text-5xl md:text-6xl text-primary mb-2 leading-none">
+                {stat.display}
+              </div>
+              <p class="text-gray-300 text-sm md:text-base">
+                {stat.label}
+              </p>
+            </>
+          ) : (
+            <>
+              <div
+                class="font-heading text-5xl md:text-6xl text-primary mb-2 leading-none"
+                data-stat-value
+                data-stat-target={stat.value}
+                data-stat-suffix={stat.suffix}
+              >
+                0{stat.suffix}
+              </div>
+              <p class="text-gray-300 text-sm md:text-base">
+                {stat.label}
+              </p>
+            </>
+          )}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const statsSection = document.currentScript?.closest
+    ? document.currentScript.closest('section')
+    : document.querySelector('[data-reveal].bg-stone');
+
+  if (statsSection && 'IntersectionObserver' in window) {
+    let animated = false;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !animated) {
+          animated = true;
+          observer.disconnect();
+
+          const counters = statsSection.querySelectorAll('[data-stat-value]');
+          counters.forEach((el) => {
+            const target = Number(el.getAttribute('data-stat-target'));
+            const suffix = el.getAttribute('data-stat-suffix') || '';
+            const duration = 1500; // ms
+            const startTime = performance.now();
+
+            function easeOutCubic(t) {
+              return 1 - Math.pow(1 - t, 3);
+            }
+
+            function animate(currentTime) {
+              const elapsed = currentTime - startTime;
+              const progress = Math.min(elapsed / duration, 1);
+              const easedProgress = easeOutCubic(progress);
+              const current = Math.round(easedProgress * target);
+
+              el.textContent = current + suffix;
+
+              if (progress < 1) {
+                requestAnimationFrame(animate);
+              }
+            }
+
+            requestAnimationFrame(animate);
+          });
+        }
+      },
+      { threshold: 0.3 }
+    );
+
+    observer.observe(statsSection);
+  }
+</script>

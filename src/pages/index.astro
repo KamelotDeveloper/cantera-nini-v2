@@ -1,102 +1,73 @@
 ---
-import Layout from "../Layouts/Layout.astro";
-import Galeria from "../Components/Galeria.astro";
+// index.astro — Single-page landing page composing all 10 sections
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../Components/Header.astro';
+import Hero from '../Components/Hero.astro';
+import StatsStrip from '../Components/StatsStrip.astro';
+import Materials from '../Components/Materials.astro';
+import Process from '../Components/Process.astro';
+import CoverageZone from '../Components/CoverageZone.astro';
+import Gallery from '../Components/Gallery.astro';
+import FinalCta from '../Components/FinalCta.astro';
+import Footer from '../Components/Footer.astro';
+import WhatsAppButton from '../Components/WhatsAppButton.astro';
+
+const year = new Date().getFullYear();
 ---
 
-<Layout>
-  <!-- Barra de contacto / propuesta -->
-  <section class="bg-yellow-400">
-    <div class="max-w-6xl mx-auto px-4 py-6">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <p class="text-lg md:text-xl font-semibold text-gray-900">
-          Contanos tu proyecto y te asesoramos con el material correcto.
-        </p>
-        <div class="flex flex-col sm:flex-row gap-3">
-          <a class="inline-flex items-center justify-center px-5 py-3 rounded-full bg-gray-900 text-white font-semibold hover:bg-black"
-             href="https://wa.me/message/CI7AFBF3IJAMD1" target="_blank" rel="noreferrer">
-            Cotizar por WhatsApp
-          </a>
-          <a class="inline-flex items-center justify-center px-5 py-3 rounded-full bg-white text-gray-900 font-semibold hover:bg-yellow-50"
-             href="/Materiales">
-            Ver materiales
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
+<BaseLayout>
+  <!-- Header — fixed top navigation -->
+  <Header />
 
-  <!-- Presentación -->
-  <section class="max-w-6xl mx-auto px-4 py-10">
-    <div class="grid gap-8 lg:grid-cols-2 items-start">
-      <div class="fade-in-up">
-        <h1 class="text-3xl md:text-4xl font-bold text-gray-900">
-          Piedra granítica para obras que duran
-        </h1>
-        <p class="mt-4 text-base md:text-lg text-gray-700 leading-relaxed">
-          En <strong>Aza S.A.S.</strong> suministramos piedra granítica para construcción y desarrollo vial.
-          Seleccionamos materiales en <strong>Cantera Nini</strong> para asegurar resistencia, durabilidad y un acabado consistente.
-        </p>
+  <!-- Hero — full-viewport hero section -->
+  <Hero />
 
-        <div class="mt-6 flex flex-col sm:flex-row gap-3">
-          <a class="inline-flex items-center justify-center px-6 py-3 rounded-full bg-yellow-500 hover:bg-yellow-600 text-black font-semibold"
-             href="https://wa.me/message/CI7AFBF3IJAMD1" target="_blank" rel="noreferrer">
-            Pedir presupuesto
-          </a>
-          <a class="inline-flex items-center justify-center px-6 py-3 rounded-full border border-gray-200 bg-white hover:bg-gray-50 text-gray-900 font-semibold"
-             href="/Nosotros">
-            Conocer la empresa
-          </a>
-        </div>
+  <!-- StatsStrip — 4 statistics with animated counters -->
+  <StatsStrip />
 
-        <div class="mt-8 grid gap-4 sm:grid-cols-2">
-          <div class="bg-white rounded-2xl shadow p-5 border border-gray-100">
-            <p class="font-semibold text-gray-900">Material seleccionado</p>
-            <p class="mt-1 text-sm text-gray-600">Granito rosado con alta resistencia y estética.</p>
-          </div>
-          <div class="bg-white rounded-2xl shadow p-5 border border-gray-100">
-            <p class="font-semibold text-gray-900">Entrega y asesoramiento</p>
-            <p class="mt-1 text-sm text-gray-600">Te ayudamos a definir granulometría y uso según obra.</p>
-          </div>
-        </div>
-      </div>
+  <!-- Materials — 3 product cards at #materiales -->
+  <Materials />
 
-      <div class="bg-white rounded-2xl shadow border border-gray-100 overflow-hidden">
-        <div class="p-6">
-          <h2 class="text-xl font-bold text-gray-900">¿Qué ofrecemos?</h2>
-          <p class="mt-2 text-gray-700 leading-relaxed">
-            Materiales para base, sub-base, hormigón y terminaciones. Opciones de granulometría y selección.
-          </p>
-        </div>
-        <div class="px-6 pb-6">
-          <ul class="space-y-3 text-gray-700">
-            <li class="flex gap-3"><span class="mt-2 w-2 h-2 bg-yellow-500 rounded-full flex-none"></span> Piedra partida / triturado</li>
-            <li class="flex gap-3"><span class="mt-2 w-2 h-2 bg-yellow-500 rounded-full flex-none"></span> Granulometrías para mezcla</li>
-            <li class="flex gap-3"><span class="mt-2 w-2 h-2 bg-yellow-500 rounded-full flex-none"></span> Material para obras viales</li>
-          </ul>
-          <div class="mt-6">
-            <a class="inline-flex items-center justify-center w-full px-6 py-3 rounded-xl bg-gray-900 text-white font-semibold hover:bg-black"
-               href="/Materiales">
-              Ver catálogo de materiales
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <!-- Process — 4 steps at #proceso -->
+  <Process />
 
-  <!-- Galería / trabajos -->
-  <section class="max-w-6xl mx-auto px-4 pb-12">
-    <div class="flex items-end justify-between gap-4">
-      <div>
-        <h2 class="text-2xl font-bold text-gray-900">Galería</h2>
-        <p class="mt-1 text-gray-600">Imágenes de cantera, materiales y trabajos.</p>
-      </div>
-      <a class="hidden sm:inline-flex text-sm font-semibold text-yellow-800 hover:text-yellow-700" href="/Materiales">
-        Ver materiales →
-      </a>
-    </div>
-    <div class="mt-6">
-      <Galeria />
-    </div>
-  </section>
-</Layout>
+  <!-- CoverageZone — text + map + CTA at #contacto -->
+  <CoverageZone />
+
+  <!-- Gallery — 2x2 image grid with lightbox at #galeria -->
+  <Gallery />
+
+  <!-- FinalCta — yellow CTA section -->
+  <FinalCta />
+
+  <!-- Footer — 3-column footer -->
+  <Footer />
+
+  <!-- WhatsAppButton — fixed floating button -->
+  <WhatsAppButton />
+</BaseLayout>
+
+<!-- Shared IntersectionObserver for data-reveal animations -->
+<script is:inline>
+  (function () {
+    if (!('IntersectionObserver' in window)) return;
+
+    const revealElements = document.querySelectorAll('[data-reveal]');
+
+    if (revealElements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+
+    revealElements.forEach((el) => observer.observe(el));
+  })();
+</script>

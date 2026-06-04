@@ -1,0 +1,146 @@
+---
+// Gallery — 2x2 image grid with grayscale→color hover effect
+// Native <dialog> element as lightbox with showModal/close/Escape
+// Broken-image fallback via onerror handler
+
+const images = [
+  { src: '/1.jpeg', alt: 'Vista de cantera Cantera Nini — frente' },
+  { src: '/2.jpeg', alt: 'Equipamiento y maquinaria de cantera' },
+  { src: '/3.jpeg', alt: 'Material triturado en cantera' },
+  { src: '/4.jpeg', alt: 'Vista general de operaciones en Cantera Nini' },
+];
+---
+
+<section id="galeria" class="bg-carbon py-20 md:py-28">
+  <div class="container-section">
+    <!-- Section header -->
+    <div class="text-center mb-12" data-reveal>
+      <h2 class="font-heading text-4xl md:text-5xl text-white mb-4">
+        Nuestra cantera
+      </h2>
+      <p class="text-gray-400 text-lg max-w-xl mx-auto">
+        Imágenes de nuestra planta y operaciones
+      </p>
+    </div>
+
+    <!-- 2×2 grid -->
+    <div
+      class="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6"
+      data-reveal
+    >
+      {images.map((img) => (
+        <button
+          class="group relative aspect-square overflow-hidden rounded-xl cursor-pointer focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2"
+          aria-label={`Ver ${img.alt}`}
+          data-gallery-trigger
+          data-src={img.src}
+          data-alt={img.alt}
+        >
+          <img
+            src={img.src}
+            alt={img.alt}
+            width="600"
+            height="600"
+            class="w-full h-full object-cover transition-all duration-500 grayscale group-hover:grayscale-0 group-focus-visible:grayscale-0"
+            loading="lazy"
+            onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22600%22><rect fill=%22%23333%22 width=%22600%22 height=%22600%22/><text fill=%22%23999%22 font-size=%2220%22 text-anchor=%22middle%22 x=%22300%22 y=%22310%22>Imagen no disponible</text></svg>'"
+          />
+
+          <!-- Hover overlay -->
+          <div class="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-all duration-300 flex items-center justify-center">
+            <span class="text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center gap-2 text-sm font-bold">
+              <!-- Magnifying glass icon -->
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              Ver más
+            </span>
+          </div>
+        </button>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox dialog -->
+<dialog
+  id="gallery-dialog"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Visor de imágenes de la galería"
+  class="bg-transparent p-0 max-w-4xl max-h-[90vh] w-[calc(100%-2rem)] border-none rounded-2xl overflow-hidden backdrop:bg-black/80"
+>
+  <div class="relative">
+    <!-- Close button -->
+    <button
+      id="gallery-close"
+      class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-black/80 transition-colors cursor-pointer"
+      aria-label="Cerrar imagen"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+
+    <!-- Lightbox image -->
+    <img
+      id="gallery-image"
+      src=""
+      alt=""
+      class="w-full h-auto max-h-[85vh] object-contain rounded-2xl"
+      width="1200"
+      height="1200"
+    />
+  </div>
+</dialog>
+
+<script>
+  const triggerEls = document.querySelectorAll('[data-gallery-trigger]');
+  const dialog = document.getElementById('gallery-dialog');
+  const dialogImage = document.getElementById('gallery-image');
+  const closeBtn = document.getElementById('gallery-close');
+
+  if (dialog && triggerEls.length > 0) {
+    // Open dialog on trigger click
+    triggerEls.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const src = btn.getAttribute('data-src');
+        const alt = btn.getAttribute('data-alt');
+        if (dialogImage) {
+          dialogImage.src = src || '';
+          dialogImage.alt = alt || '';
+        }
+        dialog.showModal();
+        // Prevent body scroll while dialog is open
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    // Close on close button click
+    closeBtn?.addEventListener('click', () => {
+      dialog.close();
+      document.body.style.overflow = '';
+    });
+
+    // Close on backdrop click
+    dialog.addEventListener('click', (e) => {
+      const rect = dialog.getBoundingClientRect();
+      const isInDialog =
+        e.clientX >= rect.left &&
+        e.clientX <= rect.right &&
+        e.clientY >= rect.top &&
+        e.clientY <= rect.bottom;
+      if (!isInDialog) {
+        dialog.close();
+        document.body.style.overflow = '';
+      }
+    });
+
+    // Close on Escape (native behavior, but restore body scroll)
+    dialog.addEventListener('close', () => {
+      document.body.style.overflow = '';
+    });
+  }
+</script>

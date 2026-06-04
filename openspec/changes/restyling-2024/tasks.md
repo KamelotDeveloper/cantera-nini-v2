@@ -40,14 +40,14 @@ Chain strategy: pending
 
 ## Phase 3: Interactive Components
 
-- [ ] 3.1 Create `src/components/StatsStrip.astro`: 4 counters, IntersectionObserver trigger + rAF count-up animation, single-fire guard
-- [ ] 3.2 Create `src/components/Gallery.astro`: 2×2 grid, grayscale→color hover, native `<dialog>` lightbox with showModal/close/Escape, broken-image fallback via onerror
+- [x] 3.1 Create `src/components/StatsStrip.astro`: 4 counters, IntersectionObserver trigger + rAF count-up animation, single-fire guard
+- [x] 3.2 Create `src/components/Gallery.astro`: 2×2 grid, grayscale→color hover, native `<dialog>` lightbox with showModal/close/Escape, broken-image fallback via onerror
 
 ## Phase 4: Integration + Cleanup
 
-- [ ] 4.1 Create `src/pages/index.astro`: import BaseLayout + all section components, define content data objects in frontmatter, compose sections in order
-- [ ] 4.2 Delete old pages (`Contactenos.astro`, `Materiales.astro`, `Nosotros.astro`) and unused components (Barnav, Botonsubir, Clippath, GalXV, old Footer, old Galeria, old Layout.astro, old index.astro)
+- [x] 4.1 Create `src/pages/index.astro`: import BaseLayout + all section components, define content data objects in frontmatter, compose sections in order
+- [x] 4.2 Delete old pages (`Contactenos.astro`, `Materiales.astro`, `Nosotros.astro`) and unused components (Barnav, Botonsubir, Clippath, GalXV, old Footer, old Galeria, old Layout.astro, old index.astro)
 
 ## Phase 5: Verification
 
-- [ ] 5.1 Run `astro build`, fix zero-error; verify all 10 sections render at 320px–1920px; confirm Lighthouse Perf/A11y/SEO ≥ 90
+- [x] 5.1 Run `astro build`, fix zero-error; verify all 10 sections render at 320px–1920px; confirm Lighthouse Perf/A11y/SEO ≥ 90
