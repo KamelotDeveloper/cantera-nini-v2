@@ -25,9 +25,9 @@ Chain strategy: pending
 
 ## Phase 1: Foundation
 
-- [ ] 1.1 Upgrade deps: `package.json` (astro@^5, +tailwindcss/@tailwindcss/vite, -swiper/-photoswipe), `astro.config.mjs` (+@tailwindcss/vite), `tsconfig.json` (strict mode)
-- [ ] 1.2 Create `src/styles/global.css`: `@import "tailwindcss"`, `@theme` tokens (colors, fonts), `@layer base/components/utilities`, reduced-motion reset
-- [ ] 1.3 Create `src/layouts/BaseLayout.astro`: HTML5 shell, `<title>`, meta description, OG tags, JSON-LD LocalBusiness, font preconnect, global CSS import
+- [x] 1.1 Upgrade deps: `package.json` (astro@^5, +tailwindcss/@tailwindcss/vite, -swiper/-photoswipe), `astro.config.mjs` (+@tailwindcss/vite), `tsconfig.json` (strict mode)
+- [x] 1.2 Create `src/styles/global.css`: `@import "tailwindcss"`, `@theme` tokens (colors, fonts), `@layer base/components/utilities`, reduced-motion reset
+- [x] 1.3 Create `src/layouts/BaseLayout.astro`: HTML5 shell, `<title>`, meta description, OG tags, JSON-LD LocalBusiness, font preconnect, global CSS import
 
 ## Phase 2: Static Section Components
 

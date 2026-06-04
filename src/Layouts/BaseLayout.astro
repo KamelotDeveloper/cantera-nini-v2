@@ -1,0 +1,79 @@
+---
+// BaseLayout — HTML5 shell with SEO meta, JSON-LD, fonts, and global CSS
+// All page content goes in the default <slot />
+import '../styles/global.css';
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Primary meta -->
+    <title>Cantera Nini | Venta de Piedra Triturada en Córdoba</title>
+    <meta
+      name="description"
+      content="Cantera Nini — venta de piedra triturada, arrocillo, hormigón y materiales para obras viales en Córdoba. Entrega en obra, presupuesto sin compromiso."
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Cantera Nini | Venta de Piedra Triturada en Córdoba" />
+    <meta
+      property="og:description"
+      content="Cantera Nini — venta de piedra triturada, arrocillo, hormigón y materiales para obras viales en Córdoba. Entrega en obra, presupuesto sin compromiso."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://canteranini.com.ar" />
+
+    <!-- JSON-LD LocalBusiness -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "Cantera Nini",
+        "description": "Venta de piedra triturada, arrocillo, hormigón y materiales para construcción y obras viales en Córdoba.",
+        "url": "https://canteranini.com.ar",
+        "telephone": "+5493515096385",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Córdoba",
+          "addressRegion": "Córdoba",
+          "addressCountry": "AR"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -31.4201,
+          "longitude": -64.1888
+        },
+        "areaServed": "Córdoba",
+        "priceRange": "$"
+      }
+    </script>
+
+    <!-- Google Fonts: Archivo Black + Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+  </head>
+
+  <body>
+    <!-- Skip-to-content link for keyboard users -->
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-primary focus:text-carbon focus:px-4 focus:py-2 focus:rounded focus:shadow-lg"
+    >
+      Ir al contenido principal
+    </a>
+
+    <!-- Main content area -->
+    <main id="main-content">
+      <slot />
+    </main>
+  </body>
+</html>
