@@ -3,11 +3,12 @@
 // Native <dialog> element as lightbox with showModal/close/Escape
 // Broken-image fallback via onerror handler
 
+const BASE = import.meta.env.BASE_URL;
 const images = [
-  { src: '/1.jpeg', alt: 'Vista de cantera Cantera Nini — frente' },
-  { src: '/2.jpeg', alt: 'Equipamiento y maquinaria de cantera' },
-  { src: '/3.jpeg', alt: 'Material triturado en cantera' },
-  { src: '/4.jpeg', alt: 'Vista general de operaciones en Cantera Nini' },
+  { src: BASE + '/1.jpeg', alt: 'Vista de cantera Cantera Nini — frente' },
+  { src: BASE + '/2.jpeg', alt: 'Equipamiento y maquinaria de cantera' },
+  { src: BASE + '/3.jpeg', alt: 'Material triturado en cantera' },
+  { src: BASE + '/4.jpeg', alt: 'Vista general de operaciones en Cantera Nini' },
 ];
 ---
 
